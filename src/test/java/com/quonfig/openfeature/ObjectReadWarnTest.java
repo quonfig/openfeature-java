@@ -108,8 +108,16 @@ class ObjectReadWarnTest {
         (self, method, args) -> {
           if (method.getName().equals("warn") && args != null && args.length > 0) {
             StringBuilder sb = new StringBuilder(String.valueOf(args[0]));
+            // warn(String, Object...) arrives as one Object[] (sdk-java 2.5.0 logs the read
+            // failure with three arguments), so flatten it to see the key.
             for (int i = 1; i < args.length; i++) {
-              sb.append(" | ").append(args[i]);
+              if (args[i] instanceof Object[] varargs) {
+                for (Object a : varargs) {
+                  sb.append(" | ").append(a);
+                }
+              } else {
+                sb.append(" | ").append(args[i]);
+              }
             }
             warns.add(sb.toString());
           }
