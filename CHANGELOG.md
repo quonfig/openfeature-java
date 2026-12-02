@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.5.0 - 2026-12-02
+
+Serves secrets stored in `secrets/` (qf1) (qfg-8seuf.24).
+
+### Changed
+
+- **Now depends on `com.quonfig:sdk-java` 2.5.0** (was 2.4.1), the first release that reads secrets
+  in the qf1 format from `secrets/`, in both API (delivery) mode and datadir mode. Keysets come from
+  `QUONFIG_KEYSET*` environment variables, as in sdk-java. This raises the minimum sdk-java your
+  build pulls in.
+- **The provider can now serve values stored in `secrets/`.** A secret resolves like any other
+  string config. A read that fails to decrypt (missing or invalid keyset, or a key this runtime does
+  not hold) returns your default with reason `ERROR`; startup is not affected.
+- **Breaking for old-format secrets, same as sdk-java 2.5.0: values that relied on `decryptWith` no
+  longer decrypt.** Such a read returns your default with reason `ERROR`. Move those secrets to
+  `secrets/` as qf1 values.
+
 ## 3.4.0 - 2026-11-12
 
 Drops the pre-`PARSE_ERROR` workaround (qfg-ln7d). Results are the same as 3.3.1.
