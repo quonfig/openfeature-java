@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2026-12-15
 
-Moves to `com.quonfig:sdk-java` 3.0.0 (qfg-8seuf.29.14). Not released yet; because the provider
-exposes sdk-java types, the next release is a major.
+Moves to `com.quonfig:sdk-java` 3.0.0 (qfg-8seuf.29.14). Because the provider exposes sdk-java
+types, this is a major release.
 
 ### BREAKING
 
