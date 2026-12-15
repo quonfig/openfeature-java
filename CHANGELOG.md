@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+Moves to `com.quonfig:sdk-java` 3.0.0 (qfg-8seuf.29.14). Not released yet; because the provider
+exposes sdk-java types, the next release is a major.
+
+### BREAKING
+
+- **Now depends on `com.quonfig:sdk-java` 3.0.0** (was 2.5.0), declared with `api` scope. The
+  sdk-java types the provider exposes now come from 3.x: the `QuonfigProvider` constructor and
+  `getClient()` take and return the 3.0 `com.quonfig.sdk.Quonfig`. Code that uses sdk-java
+  directly next to the provider must follow sdk-java's 3.0 upgrade notes (the 4-argument `Value`
+  constructor, `Value#decryptWith()` and `com.quonfig.sdk.eval.Encryption` are gone).
+
+### Changed
+
+- sdk-java 3.0 drops the old `decryptWith` secrets format. A value that still carries
+  `decryptWith` is now served as its stored value instead of returning your default with reason
+  `ERROR`; qf1 values in `secrets/` are the only secrets format. Move any remaining `decryptWith`
+  value to `secrets/` with the `qfg` CLI before upgrading.
+- No provider code change, and no change to how reasons and error codes are mapped.
+
 ## 3.5.0 - 2026-12-02
 
 Serves secrets stored in `secrets/` (qf1) (qfg-8seuf.24).
